@@ -1,0 +1,13 @@
+version: 0.2
+
+phases:
+  build:
+    commands:
+      - echo "Deploying static website to S3"
+      - aws s3 sync . s3://poc-23-static-site-payal --delete --exclude ".git/*" --exclude "buildspec.yml"
+      - echo "Creating CloudFront invalidation"
+      - aws cloudfront create-invalidation --distribution-id E2LJBM9H4ZF1D7 --paths "/*"
+
+artifacts:
+  files:
+    - '**/*'
